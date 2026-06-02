@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Guidance</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>AI Career Guidance Portal</h1>
+    <div id="auth-panel" class="card">
+      <h2>Sign Up or Login</h2>
+      <div class="auth-forms">
+        <div class="auth-card">
+          <h3>Signup</h3>
+          <form id="signup-form">
+            <label>Name</label>
+            <input id="signup-name" placeholder="Jane Doe" />
+            <label>Email</label>
+            <input id="signup-email" type="email" placeholder="jane@example.com" />
+            <label>Phone</label>
+            <input id="signup-phone" placeholder="1234567890 or 123-456-7890" />
+            <label>Password</label>
+            <input id="signup-password" type="password" placeholder="Password" />
+            <button type="submit">Sign Up</button>
+          </form>
+        </div>
+        <div class="auth-card">
+          <h3>Login</h3>
+          <form id="login-form">
+            <label>Email</label>
+            <input id="login-email" type="email" placeholder="jane@example.com" />
+            <label>Password</label>
+            <input id="login-password" type="password" placeholder="Password" />
+            <button type="submit">Login</button>
+          </form>
+          <button id="forgot-password-toggle" class="ghost-button" type="button">Forgot Password?</button>
+          <div id="forgot-password-panel" style="display:none; margin-top:16px">
+            <form id="forgot-password-form">
+              <label>Email</label>
+              <input id="forgot-email" type="email" placeholder="jane@example.com" />
+              <button type="submit">Send OTP</button>
+            </form>
+            <form id="verify-otp-form" style="display:none; margin-top:12px">
+              <label>OTP</label>
+              <input id="verify-otp" placeholder="Enter OTP" />
+              <button type="submit">Verify OTP</button>
+            </form>
+            <form id="reset-password-form" style="display:none; margin-top:12px">
+              <label>New Password</label>
+              <input id="reset-password" type="password" placeholder="New password" />
+              <button type="submit">Reset Password</button>
+            </form>
+            <div id="forgot-password-result" class="card"></div>
+          </div>
+        </div>
+      </div>
+      <div id="auth-message" class="card"></div>
+    </div>
+    <div id="app-content" style="display:none">
+      <div class="tabs-and-logout">
+        <div class="tabs">
+          <button class="tab-button active" data-target="career">Career Prediction</button>
+          <button class="tab-button" data-target="personality">Personality</button>
+          <button class="tab-button" data-target="roadmap">Roadmap</button>
+          <button class="tab-button" data-target="resume">Resume Analysis</button>
+          <button class="tab-button" data-target="skill-gap">Skill Gap</button>
+          <button class="tab-button" data-target="mentor">Mentor Chat</button>
+          <button class="tab-button" data-target="profile">Profile</button>
+        </div>
+        <button id="logout-button" class="ghost-button" type="button">Logout</button>
+      </div>
+
+    <div id="career" class="tab-content active">
+      <h2>Career Prediction</h2>
+      <form id="career-form">
+        <label>Skills (comma separated)</label>
+        <input id="career-skills" placeholder="Python, SQL, problem solving" />
+        <label>Interests (comma separated)</label>
+        <input id="career-interests" placeholder="AI, data science, product design" />
+        <label>Academic Background</label>
+        <input id="career-academic" placeholder="Computer Science, Engineering, Business" />
+        <label>GPA / Score</label>
+        <input id="career-gpa" type="number" step="0.01" min="0" max="10" placeholder="8.5" />
+        <button type="submit">Predict Career</button>
+      </form>
+      <div id="career-result" class="card"></div>
+    </div>
+
+    <div id="personality" class="tab-content">
+      <h2>Personality Analysis</h2>
+      <form id="personality-form">
+        <label>Personality Type</label>
+        <input id="personality-type" placeholder="INTJ, ENFP, ISTP" />
+        <button type="submit">Analyze Personality</button>
+      </form>
+      <div id="personality-result" class="card"></div>
+    </div>
+
+    <div id="roadmap" class="tab-content">
+      <h2>Career Roadmap</h2>
+      <form id="roadmap-form">
+        <label>Desired Career</label>
+        <input id="roadmap-career" placeholder="Data Scientist, Product Manager" />
+        <button type="submit">Generate Roadmap</button>
+      </form>
+      <div id="roadmap-result" class="card"></div>
+    </div>
+
+    <div id="resume" class="tab-content">
+      <h2>Resume Analysis</h2>
+      <form id="resume-form">
+        <label>Your Resume Text</label>
+        <textarea id="resume-text" rows="8" placeholder="Paste your resume or experience summary here..."></textarea>
+        <button type="submit">Analyze Resume</button>
+      </form>
+      <div id="resume-result" class="card"></div>
+    </div>
+
+    <div id="skill-gap" class="tab-content">
+      <h2>Skill Gap Analysis</h2>
+      <form id="skill-gap-form">
+        <label>Current Skills (comma separated)</label>
+        <input id="skill-gap-skills" placeholder="JavaScript, SQL, communication" />
+        <label>Target Career</label>
+        <input id="skill-gap-career" placeholder="Machine Learning Engineer" />
+        <button type="submit">Analyze Skill Gap</button>
+      </form>
+      <div id="skill-gap-result" class="card"></div>
+    </div>
+
+    <div id="mentor" class="tab-content">
+      <h2>Mentor Chat</h2>
+      <form id="mentor-form">
+        <label>Question for Mentor</label>
+        <textarea id="mentor-question" rows="4" placeholder="Ask a career question..."></textarea>
+        <button type="submit">Ask Mentor</button>
+      </form>
+      <div id="mentor-result" class="card"></div>
+    </div>
+
+    <div id="profile" class="tab-content">
+      <h2>Profile Management</h2>
+      <form id="profile-form">
+        <label>Name</label>
+        <input id="profile-name" placeholder="Jane Doe" />
+        <label>Email</label>
+        <input id="profile-email" type="email" placeholder="jane@example.com" />
+        <label>Academic Background</label>
+        <input id="profile-academic" placeholder="Computer Science" />
+        <label>Skills (comma separated)</label>
+        <input id="profile-skills" placeholder="HTML, CSS, Python" />
+        <label>Interests (comma separated)</label>
+        <input id="profile-interests" placeholder="Research, AI, design" />
+        <label>Personality</label>
+        <input id="profile-personality" placeholder="INTJ, ENFP" />
+        <button type="submit">Save Profile</button>
+      </form>
+      <form id="profile-load-form">
+        <label>Load Profile by ID</label>
+        <input id="profile-id" type="number" placeholder="123" />
+        <button type="submit">Load Profile</button>
+      </form>
+      <div id="profile-result" class="card"></div>
+    </div>
+  </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* AI-themed dark gradient palette */
+body{
+	font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+	margin:0;padding:28px;
+	background:linear-gradient(135deg,#071029 0%,#0b1530 60%,#081225 100%);
+	color:#e6eef8;
+}
+
+.container{
+	max-width:1100px;margin:0 auto;
+	background:rgba(12,18,34,0.56);
+	padding:28px;border-radius:12px;
+	box-shadow:0 10px 30px rgba(2,6,23,0.6);
+	border:1px solid rgba(124,58,237,0.12);
+	backdrop-filter: blur(6px);
+}
+
+h1{color:#a78bfa;text-align:center;margin-bottom:20px;font-size:28px}
+h2{color:#c7b3ff;margin-top:18px}
+h3,h4{color:#dfe7ff}
+h5{color:#c0dfff;margin-top:10px;margin-bottom:8px}
+
+.tabs-and-logout{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:12px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab-button{
+	padding:10px 16px;background:transparent;border:none;border-radius:10px;cursor:pointer;font-weight:700;
+	color:rgba(230,238,248,0.9);transition:all 0.22s;box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+.tab-button:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+.tab-button.active{background:linear-gradient(90deg,#7c3aed 0%,#06b6d4 100%);color:#021027}
+
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn 0.28s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+label{display:block;margin-top:12px;font-weight:700;color:rgba(230,238,248,0.9)}
+input,select,textarea{width:100%;padding:10px;margin-top:8px;border:1px solid rgba(255,255,255,0.06);border-radius:8px;background:rgba(3,6,18,0.45);color:#e6eef8;font-family:inherit}
+textarea{resize:vertical}
+button{margin-top:16px;padding:10px 14px;background:linear-gradient(90deg,#7c3aed 0%,#06b6d4 100%);color:#021027;border:none;border-radius:8px;cursor:pointer;font-weight:700}
+button:hover{opacity:0.92;transform:translateY(-2px)}
+
+.ghost-button{margin-top:12px;padding:10px 14px;background:transparent;border:1px solid rgba(255,255,255,0.18);color:#a8c5ff;border-radius:8px;cursor:pointer;font-weight:700}
+.ghost-button:hover{background:rgba(255,255,255,0.06)}
+
+.auth-forms{display:flex;gap:20px;flex-wrap:wrap}
+.auth-card{flex:1;min-width:260px}
+
+.card{border-left:4px solid rgba(124,58,237,0.9);padding:14px;border-radius:10px;margin-top:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+.card:hover{box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.card ul{margin:8px 0;padding-left:20px}
+.card li{margin:6px 0}
+
+.badge-skill{display:inline-block;padding:6px 10px;margin:4px;border-radius:999px;background:linear-gradient(90deg,#06b6d4,#60a5fa);color:#021027;font-weight:700;font-size:0.85em}
+.badge-course{display:inline-block;padding:6px 10px;margin:4px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#a78bfa);color:#021027;font-weight:700;font-size:0.85em}
+
+.error{color:#ff8b8b;background:rgba(255,75,75,0.06);padding:10px;border-radius:8px;margin-top:8px}
+
+.chat-box{border-radius:10px;height:320px;overflow-y:auto;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.02));margin-bottom:12px;border:1px solid rgba(255,255,255,0.03)}
+.chat-message{margin-bottom:10px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);word-wrap:break-word;color:#e6eef8}
+.chat-message.user{background:linear-gradient(90deg,#08375f,#024e6b);text-align:right;color:#dff6ff;font-weight:700}
+.chat-message.mentor{background:linear-gradient(90deg,#073225,#064c3f);color:#dfffe6}
+.chat-message.error{background:rgba(255,75,75,0.06);color:#ffb3b3}
+
+@media (max-width:768px){
+	.container{padding:18px;border-radius:10px}
+	h1{font-size:22px}
+}

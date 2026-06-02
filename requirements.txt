@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-dotenv
+pydantic
+python-multipart
+passlib
+bcrypt==4.0.1
+python-jose
+scikit-learn
+pandas
+numpy
+joblib
+PyPDF2
+httpx2
